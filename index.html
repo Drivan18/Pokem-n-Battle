@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokéBattle — Simulación de Batallas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <nav class="nav-container">
+      <h1>PokéBattle</h1>
+      <div id="perfil-activo-info" class="perfil-info">Sin perfil seleccionado</div>
+    </nav>
+  </header>
+
+  <main>
+    
+    <div id="mensaje-error" class="error-banner hidden"></div>
+
+    
+    <section id="sec-perfiles" class="vista-sec">
+      <h2>Seleccionar Perfil de Entrenador</h2>
+      
+      <div class="crear-perfil-box">
+        <input type="text" id="nuevo-perfil-nombre" placeholder="Nombre del entrenador...">
+        <button id="btn-crear-perfil">Crear Perfil</button>
+      </div>
+
+      <h3>Perfiles Existentes</h3>
+      <div id="lista-perfiles" class="grid-cards"></div>
+    </section>
+
+    
+    <section id="sec-equipos" class="vista-sec hidden">
+      <button id="btn-volver-perfiles" class="btn-secundario">← Cambiar Perfil</button>
+      <h2>Gestión de Equipos</h2>
+
+      <div class="crear-equipo-box">
+        <input type="text" id="nuevo-equipo-nombre" placeholder="Nombre del nuevo equipo...">
+        <button id="btn-crear-equipo">Crear Equipo</button>
+      </div>
+
+      <div id="lista-equipos" class="equipos-container"></div>
+    </section>
+
+    
+    <section id="sec-busqueda" class="vista-sec hidden">
+      <button id="btn-volver-equipos" class="btn-secundario">← Volver a Equipos</button>
+      <h2 id="titulo-equipo-actual">Agregar Pokémon</h2>
+      
+      <div class="busqueda-box">
+        <input type="text" id="input-pokemon-search" placeholder="Nombre o ID del Pokémon (ej: pikachu, 25)">
+        <button id="btn-buscar-pokemon">Buscar en PokéAPI</button>
+      </div>
+
+      <div id="resultado-pokemon" class="card-busqueda hidden"></div>
+    </section>
+
+   
+    <section id="sec-duelo" class="vista-sec hidden">
+      <button id="btn-abandonar-duelo" class="btn-secundario">← Salir del Duelo</button>
+      <h2>¡Batalla Pokémon!</h2>
+
+      <div class="arena-batalla">
+        
+        <article class="combatiente-card" id="rival-card">
+          <h3>IA (Rival)</h3>
+          <img id="rival-sprite" src="" alt="Sprite Rival">
+          <p id="rival-nombre" class="nombre-poke"></p>
+          <div class="hp-bar-container">
+            <div id="rival-hp-bar" class="hp-bar"></div>
+          </div>
+          <span id="rival-hp-texto"></span>
+        </article>
+
+        <div class="vs-divider">VS</div>
+
+       
+        <article class="combatiente-card" id="jugador-card">
+          <h3>Tu Pokémon</h3>
+          <img id="jugador-sprite" src="" alt="Sprite Jugador">
+          <p id="jugador-nombre" class="nombre-poke"></p>
+          <div class="hp-bar-container">
+            <div id="jugador-hp-bar" class="hp-bar"></div>
+          </div>
+          <span id="jugador-hp-texto"></span>
+        </article>
+      </div>
+
+    
+      <div id="panel-movimientos" class="grid-movimientos"></div>
+
+      
+      <div class="log-container">
+        <h3>Historial del Combat</h3>
+        <div id="log-batalla" class="log-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>PokéBattle App — Datos provistos por la PokéAPI</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
